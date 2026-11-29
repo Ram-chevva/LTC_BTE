@@ -5,7 +5,7 @@ CSCE 585 · Machine Learning Systems · Fall 2026 · University of South Carolin
 
 ## What this is
 A benchmark study comparing two independent ways to reduce the cost of computing lattice thermal conductivity (κ_L): replacing DFT force evaluations with a machine-learned interatomic potential (MLIP), and reducing the number of evaluations required through regression-based force-constant extraction. We measure wall-clock time, compute consumed, and κ_L accuracy across all four combinations, on a common axis nobody has yet reported.
-The full write-up is in proposal.md.
+The full write-up is in [proposal.md](proposal.md). The [benchmark checklist](docs/benchmark-checklist.md) describes the proposed timing and result-recording protocol for implementation.
 ## Team
 Ramm Chevva (PhD, CSE) - project lead, DFT references, integration  
 Thrinadh Nimmagadda (MS, CS) - systems and throughput  
@@ -33,6 +33,6 @@ report/ — final report and presentation
 ## Reproducing a result
 Once the harness is available, one principal result will regenerate from a fresh clone with bash scripts/reproduce_figure1.sh. The script reports the relative per-stage timing breakdown; absolute timings differ across hardware. Expected runtime and tolerance are documented alongside the script.
 ## Dependencies
-Pinned in env/environment.yml. Key packages: phono3py 4.4.0, phonopy 4.4.0, hiphive, NequIP-OAM-L (pretrained, checkpoint hash pinned in env/models.lock), ASE, pymatgen, VASP. External code is referenced by release tag or commit hash, never by branch.
+The environment is not yet pinned. The planned environment file is `env/environment.yml`, with model checkpoint hashes in `env/models.lock`; neither file is available yet. Planned key packages: phono3py 4.4.0, phonopy 4.4.0, hiphive, NequIP-OAM-L (pretrained), ASE, pymatgen, VASP. External code will be referenced by release tag or commit hash, never by branch.
 ## Use of AI assistants
 An LLM assistant (Claude) was used during proposal preparation for literature search, drafting, and running preliminary calculations. See the Reproducibility Plan in proposal.md for details. Materially AI-assisted components will be noted in source file headers during implementation, consistent with the course academic-integrity policy.
