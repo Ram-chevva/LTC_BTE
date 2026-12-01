@@ -10,3 +10,4 @@ CHGCAR
 *.log
 .DS_Store
 data/
+~$*
