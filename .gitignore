@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.npz
+*.npy
+POTCAR*
+OUTCAR*
+vasprun.xml
+WAVECAR
+CHGCAR
+*.log
+.DS_Store
+data/

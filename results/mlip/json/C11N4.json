@@ -1,0 +1,34 @@
+{
+ "name": "C11N4",
+ "mp_id": "C11N4",
+ "sg": 111,
+ "device": "cpu",
+ "threads": 64,
+ "natoms_sc3": 270,
+ "natoms_sc2": 480,
+ "kappa_ref_dft": NaN,
+ "mlip_fd": {
+  "n_fc2": 18,
+  "n_fc3": 18528,
+  "kappa": 302.23854891266114,
+  "kappa_xyz": [
+   323.14761071718766,
+   323.1476107171876,
+   260.4204253036082
+  ],
+  "kappa_C": 0.206560285942997,
+  "sre_vs_dft": NaN,
+  "residual_max_eV_A": 0.4684364885728126
+ },
+ "mlip_ols": {
+  "error": "MemoryError: Unable to allocate 2.75 TiB for an array with shape (617916, 611104) and data type float64"
+ },
+ "timings": {
+  "model_load_s": 0.5410311222076416,
+  "fd_fc_s": 119.60548377037048,
+  "fd_bte_s": 658.1710827350616,
+  "fc2_force_s": 82.27946261316538,
+  "fc3_force_s": 52501.096976697445,
+  "fc3_call_s_median": 2.817283108830452
+ }
+}

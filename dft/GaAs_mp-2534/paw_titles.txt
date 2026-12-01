@@ -1,0 +1,2 @@
+   TITEL  = PAW_PBE Ga_d 06Jul2010
+   TITEL  = PAW_PBE As_d 11Apr2003
