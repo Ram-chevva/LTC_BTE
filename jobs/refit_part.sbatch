@@ -9,7 +9,7 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export CUDA_VISIBLE_DEVICES=
-PY=/home/rchevva/miniconda3/envs/ltc_bte/bin/python
+PY=${PY:-python}
 S=$HOME/projects/LTC_BTE/scripts/refit_fixed.py
 R=/work/rchevva/LTC_BTE/runs/mlip/results64
 cd $R

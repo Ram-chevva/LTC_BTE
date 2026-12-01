@@ -1,5 +1,6 @@
+"""Summary tables from the per-compound MLIP results (results/mlip/json)."""
 import json, glob, pandas as pd
-R = "/work/rchevva/LTC_BTE/runs/mlip/results64"
+R = "results/mlip/json"
 rows = []
 for f in [x for x in glob.glob(f"{R}/*.json") if "cutoffs" not in x]:
     d = json.load(open(f))
@@ -34,10 +35,3 @@ print(pd.DataFrame(dict(
     bte_share_fd=g.bte.median())).round(2))
 print("totals (h):", (df[["fd", "ols", "ver"]].sum() / 60).round(2)
       .to_dict())
-c = json.load(open(f"{R}/C11N4.json"))
-t = c["timings"]
-print(f"C11N4: FD disps {c['mlip_fd']['n_fc3']} | kappa xyz "
-      f"{[round(x, 1) for x in c['mlip_fd']['kappa_xyz']]} | FD forces "
-      f"{(t['fc2_force_s'] + t['fc3_force_s']) / 3600:.2f} h, call "
-      f"{t['fc3_call_s_median']:.2f} s, BTE {t['fd_bte_s']:.0f} s")
-print("C11N4 OLS:", c["mlip_ols"])

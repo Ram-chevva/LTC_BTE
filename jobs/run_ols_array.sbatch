@@ -33,7 +33,7 @@ touch $D/forces.dat
 [ -s $D/timing.csv ] || echo "snapshot,host,partition,cores,elapsed_s,scf_steps,converged,cpu_s" > $D/timing.csv
 
 module load intel/compiler/64/16.0.4/2016.4.258 intel/mkl/64/11.3.4/2016.4.258 intel/mpi/64/5.1.3/2016.4.258
-VASP=/work/rongzhid/vasp5.4/vasp.5.4.4.pl2/bin/vasp_std
+VASP=${VASP:-vasp_std}
 for i in $(seq 1 $N); do
   tag=$(printf "%05d" $i)
   grep -q "^# snapshot $tag" $D/forces.dat && continue

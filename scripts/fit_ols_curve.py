@@ -1,11 +1,11 @@
 """DFT+OLS learning curve against the reference DFT+FD (k_SRME settings: Wigner MS-SMM19, RTA, isotopes, noNAC, 300 K).
 usage: python fit_ols_curve.py NAME MP_ID"""
 import os, sys, time, numpy as np, pandas as pd, phono3py
-PROJ = os.environ.get("PROJ", os.path.expanduser("~/projects/LTC_BTE"))
-RUN = "/work/rchevva/LTC_BTE/runs/dft_ols"
+PROJ = os.environ.get("PROJ", ".")
+RUN = os.environ.get("RUN", "results/dft_ols")
 name, mp = sys.argv[1], sys.argv[2]; tag = f"{name}_{mp}"
-REF, D = f"{PROJ}/data/phonondb/{tag}/phono3py_params.yaml", f"{RUN}/{tag}"
-sel = pd.read_csv(f"{PROJ}/results/dft_ols_selection.csv").set_index("mp_id").loc[mp]
+REF, D = f"{PROJ}/data/phonondb/{tag}/phono3py_params.yaml", f"dft/{tag}"
+sel = pd.read_csv(f"{RUN}/dft_ols_selection.csv").set_index("mp_id").loc[mp]
 mesh, kref = [int(x) for x in str(sel.q_mesh).split("x")], float(sel.kappa_noNAC)
 st = pd.read_csv(f"{RUN}/stages.csv").set_index("dir").loc[tag]
 stages = list(zip(["r2", "r4", "r8", "r16", "r25"], [int(st[c]) for c in ["r2", "r4", "r8", "r16", "r25"]]))
