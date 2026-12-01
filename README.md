@@ -42,8 +42,8 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 | `scripts/analyze_mlip.py` | Summary tables from the MLIP results |
 | `scripts/summarize_results.py` | Builds `results/mlip/mlip_summary.csv` |
 | `jobs/` | Slurm scripts used on the Hyperion cluster |
-| `dft/` | INCAR, KPOINTS, POSCAR and PAW versions for the 11 DFT + OLS compounds |
-| `results/dft_ols/` | FD controls, learning curves, compound selection |
+| `dft/` | DFT inputs (INCAR, KPOINTS, POSCAR, PAW versions), random-displacement snapshots, DFT forces and per-call timings for the 11 DFT + OLS compounds |
+| `results/dft_ols/` | FD controls, learning curves, snapshot stages, compound selection |
 | `results/mlip/` | Per-compound JSON, summary CSV, fixed-budget CSV |
 | `slides/` | Mid-progress and final presentations |
 
