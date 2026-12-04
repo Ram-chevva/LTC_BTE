@@ -21,6 +21,12 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 - **All four pipelines on MgO:** 8× (DFT + OLS), 38× (MLIP + FD) and about 140× (MLIP + OLS) faster than DFT + FD. The savings do not multiply, because the BTE solve and the force-constant fit do not get cheaper with the force source.
 - **Fixed budget of 50 MLIP snapshots:** rocksalt 37 of 37 within 5% of MLIP + FD at 1.8×; zincblende median error 9.5% at 2.5×; wurtzite median error 55% at 4.8×.
 
+## Report, slides and video
+
+- Report: [report/CSCE585_Final_Report.pdf](report/CSCE585_Final_Report.pdf)
+- Slides: [slides/](slides/) (idea, mid-progress and final presentations, PPTX and PDF)
+- Video: https://youtu.be/K-EnBPPw7bg
+
 ## Protocol
 
 - k_SRME settings: phono3py Wigner BTE (κ_P + κ_C), RTA, isotope scattering, 300 K, no NAC.
@@ -45,7 +51,9 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 | `dft/` | DFT inputs (INCAR, KPOINTS, POSCAR, PAW versions), random-displacement snapshots, DFT forces and per-call timings for the 11 DFT + OLS compounds |
 | `results/dft_ols/` | FD controls, learning curves, snapshot stages, compound selection |
 | `results/mlip/` | Per-compound JSON, summary CSV, fixed-budget CSV |
-| `slides/` | Idea, mid-progress and final presentations |
+| `analysis/` | Scripts that rebuild the report's tables and figures |
+| `report/` | Final report (PDF) |
+| `slides/` | Idea, mid-progress and final presentations (PPTX and PDF) |
 
 ## Not included
 
@@ -53,7 +61,7 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 - phononDB DFT settings (`phono3py_params.yaml`, NIMS MDR), expected at `data/phonondb`.
 - The NequIP-OAM-L-0.1 model file.
 - VASP and POTCARs, which are licensed.
-- Raw force files and force-constant arrays (about 1 GB).
+- Raw MLIP snapshot forces and force-constant arrays (about 1 GB); `scripts/mlip_kappa.py` regenerates them exactly (fixed random seed 585).
 
 ## Running
 
@@ -62,6 +70,8 @@ conda env create -f env/ltc_mlip.yml && conda activate ltc_mlip
 python scripts/mlip_kappa.py mp-1265          # MgO: MLIP + FD and MLIP + OLS -> JSON
 NS=50 python scripts/refit_fixed.py mp-1265   # fixed-budget refit from saved forces
 python scripts/summarize_results.py           # rebuild results/mlip/mlip_summary.csv
+python analysis/build_tables.py               # report tables -> analysis/out/
+python analysis/make_figures.py               # report figures -> figures/
 ```
 
 Paths at the top of each script point to our cluster; set `PROJ` and `MLIP_OUT`, and edit `WORK` and `MODEL` in `mlip_kappa.py`.

@@ -11,3 +11,5 @@ CHGCAR
 .DS_Store
 data/
 ~$*
+analysis/out/
+figures/
