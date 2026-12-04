@@ -9,7 +9,6 @@ WAVECAR
 CHGCAR
 *.log
 .DS_Store
-data/
 ~$*
 analysis/out/
 figures/

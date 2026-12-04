@@ -48,6 +48,7 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 | `scripts/analyze_mlip.py` | Summary tables from the MLIP results |
 | `scripts/summarize_results.py` | Builds `results/mlip/mlip_summary.csv` |
 | `jobs/` | Slurm scripts used on the Hyperion cluster |
+| `data/` | 103 structures (CIF), k_SRME reference data, phononDB inputs for the 11 DFT compounds |
 | `dft/` | DFT inputs (INCAR, KPOINTS, POSCAR, PAW versions), random-displacement snapshots, DFT forces and per-call timings for the 11 DFT + OLS compounds |
 | `results/dft_ols/` | FD controls, learning curves, snapshot stages, compound selection |
 | `results/mlip/` | Per-compound JSON, summary CSV, fixed-budget CSV |
@@ -57,8 +58,6 @@ Lattice thermal conductivity (κ) needs second- and third-order force constants 
 
 ## Not included
 
-- k_SRME structures and reference κ: <https://github.com/MPA2suite/k_SRME> (expected at `data/ksrme`).
-- phononDB DFT settings (`phono3py_params.yaml`, NIMS MDR), expected at `data/phonondb`.
 - The NequIP-OAM-L-0.1 model file.
 - VASP and POTCARs, which are licensed.
 - Raw MLIP snapshot forces and force-constant arrays (about 1 GB); `scripts/mlip_kappa.py` regenerates them exactly (fixed random seed 585).
@@ -74,7 +73,7 @@ python analysis/build_tables.py               # report tables -> analysis/out/
 python analysis/make_figures.py               # report figures -> figures/
 ```
 
-Paths at the top of each script point to our cluster; set `PROJ` and `MLIP_OUT`, and edit `WORK` and `MODEL` in `mlip_kappa.py`.
+Run from the repository root with `PROJ=.` to use `data/`; set `MLIP_OUT`, and edit `WORK` and `MODEL` in `mlip_kappa.py`.
 
 ## Team
 
